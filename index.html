@@ -231,7 +231,7 @@ document.querySelectorAll(".ver[data-repo]").forEach(async el=>{
     const r = await fetch(`https://api.github.com/repos/kojipa/${el.dataset.repo}/releases?per_page=1`);
     if(!r.ok) return;
     const [x] = await r.json();
-    if(x) el.textContent = "最新: " + x.tag_name + "(" + x.published_at.slice(0,10).replace(/-/g,"/") + ")";
+    if(x) el.textContent = "最新: " + x.tag_name + "(" + new Date(x.published_at).toLocaleDateString("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}) + ")";
   }catch(e){}
 });
 
