@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARIYA DISCOVERY のはじめかた｜Ariya Monitor</title>
+<meta name="description" content="Ariya Monitor の拡張「ARIYA DISCOVERY」の入れ方。走っている場所に合わせてホーム画面の背景が変わります。用意するもの・入れ方・デモ・位置情報の扱い・背景が出ないとき。">
+<link rel="canonical" href="https://kojipa.github.io/discovery/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ariya Monitor / ZE1 Monitor">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://kojipa.github.io/discovery/">
+<meta property="og:title" content="ARIYA DISCOVERY のはじめかた｜Ariya Monitor">
+<meta property="og:description" content="走っている場所に合わせて、ホーム画面の背景が変わる拡張の入れ方。">
+<meta property="og:image" content="https://kojipa.github.io/discovery/img/highway.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* Layout: 白地にやわらかい色。丸ゴシックの見出し、角の丸いカード、スマホ1列の読み物。白背景をはっきり望まれたので明るい1テーマで固定 */
+:root{
+  --bg:#ffffff; --soft:#f3f8f8; --card:#ffffff; --text:#2b3440; --sub:#6a7482; --line:#e4ecee;
+  --accent:#2a9d9a; --accent-ink:#1d7c79; --accent-weak:#e6f5f4; --peach:#fbeee6; --peach-ink:#b5683f;
+  --ariya:#7b68c8; --ok:#4caf7a; --warn-bg:#fff8e8; --warn-line:#f2dfa8;
+  --round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+  --sans:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.85;font-size:16px}
+a{color:var(--accent-ink)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 8px}
+.back{display:inline-block;margin-top:18px;font-size:.88rem;text-decoration:none;color:var(--sub)}
+header{padding:20px 0 4px;display:flex;flex-direction:column;gap:8px}
+header h1{font-family:var(--round);font-weight:800;font-size:1.75rem;margin:0;line-height:1.4;text-wrap:balance}
+header h1 small{display:block;font-size:.95rem;font-weight:700;color:var(--accent)}
+header p{margin:0;color:var(--sub)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.toc a{background:var(--soft);border-radius:999px;padding:5px 14px;text-decoration:none;color:var(--text);font-size:.9rem}
+section{margin:48px 0}
+h2{font-family:var(--round);font-weight:800;font-size:1.3rem;margin:0 0 16px;display:flex;align-items:center;gap:10px;text-wrap:balance}
+h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--accent-weak);flex:none}
+p{margin:0}
+.stack{display:flex;flex-direction:column;gap:14px}
+.box{background:var(--soft);border-radius:18px;padding:16px 20px;min-width:0}
+.box ul,.box ol{margin:0;padding-left:1.3em}
+.box li+li{margin-top:6px}
+.answer{font-family:var(--round);font-size:1.1rem;font-weight:700;color:var(--accent-ink)}
+.note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:14px;padding:10px 16px;font-size:.92rem}
+
+/* 2つの見方(写真) */
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.way{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.photo{margin:0;aspect-ratio:4/3;max-width:100%;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:.85rem;text-align:center;padding:12px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo:has(img){padding:0;aspect-ratio:3/2;background:#000}
+.photo img.tall{object-fit:contain}
+.way .in{padding:14px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.way .lab{font-family:var(--round);font-weight:800;font-size:1.08rem}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.85rem}
+.flow .n{border-radius:999px;padding:2px 11px;background:var(--accent-weak);color:var(--accent-ink);font-weight:700;white-space:nowrap}
+.flow .n.car{background:#efecfa;color:var(--ariya)}
+.flow .e{color:var(--sub);font-size:.75rem;white-space:nowrap}
+.way .need{font-size:.9rem;color:var(--sub)}
+
+/* アダプター */
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pick .tag{align-self:flex-start;font-size:.76rem;font-weight:700;border-radius:999px;padding:1px 10px;color:var(--accent-ink);background:var(--accent-weak)}
+.pick .tag.cheap{color:var(--peach-ink);background:var(--peach)}
+.pick .name{font-family:var(--round);font-size:1.08rem;font-weight:800}
+.pick p{font-size:.92rem;color:var(--sub)}
+.shop{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.shop a{font-size:.88rem;font-weight:700;text-decoration:none;border-radius:999px;padding:5px 14px;background:var(--accent-weak);color:var(--accent-ink)}
+.shop a.amz{background:var(--peach);color:var(--peach-ink)}
+.shopnote{font-size:.8rem;color:var(--sub)}
+
+/* Android */
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:20px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:500;white-space:nowrap;background:var(--soft)}
+tr:last-child td{border-bottom:none}
+td b{white-space:nowrap}
+
+/* 手順 */
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 18px 14px 62px;position:relative;min-width:0}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:15px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--round);font-weight:800;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.steps li b{display:block;font-family:var(--round)}
+.steps li span{color:var(--sub);font-size:.92rem}
+
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;border-radius:999px;padding:9px 18px;font-weight:700;font-size:.95rem}
+.btn.main{background:var(--accent);color:#fff}
+.btn.subb{background:var(--soft);color:var(--text)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{color:var(--sub);font-size:.82rem;padding:24px 0 48px;border-top:1px solid var(--line);margin-top:48px}
+</style>
+<style>
+.shots{display:grid;grid-template-columns:1fr;gap:12px}
+.shot{margin:0;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.shot img{width:100%;height:auto;display:block}
+.shot figcaption{background:var(--card);color:var(--sub);font-size:.85rem;padding:8px 14px}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.steps li img{display:block;max-width:100%;height:auto;border-radius:12px;margin-top:10px;border:1px solid var(--line)}
+.ph{margin-top:10px;border:2px dashed #c9d6d8;border-radius:12px;background:var(--soft);color:var(--sub);font-size:.85rem;padding:28px 12px;text-align:center}
+.imgs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.steps li img.phone{max-width:300px;width:100%;margin:0}
+.hero{margin:6px 0 0;border-radius:20px;overflow:hidden;background:#000}
+.hero img{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="https://kojipa.github.io/">← アプリの案内ページへ</a>
+<header>
+  <h1><small>Ariya Monitor の拡張</small>ARIYA DISCOVERY のはじめかた</h1>
+  <p>走っている場所に合わせて、ホーム画面の背景が変わる拡張です。高速道路・街なか・充電中など、そのときの景色が車のうしろに出ます。Ariya Monitor 0.6.0 から使えます。</p>
+  <figure class="hero"><img src="img/highway.jpg" width="1400" height="516" alt="高速道路を走っているときの背景を出した Ariya Monitor のホーム画面（デモ表示）"></figure>
+  <nav class="toc" aria-label="このページの目次">
+    <a href="#look">どんな感じ？</a>
+    <a href="#need">用意するもの</a>
+    <a href="#steps">入れ方</a>
+    <a href="#demo">デモで試す</a>
+    <a href="#location">位置情報について</a>
+    <a href="#trouble">背景が出ないとき</a>
+  </nav>
+</header>
+
+<section id="look">
+  <h2>どんな感じ？</h2>
+  <div class="shots">
+    <figure class="shot"><img src="img/road.jpg" width="1400" height="516" alt="一般道を走っているときの背景（デモ表示）" loading="lazy"><figcaption>一般道を走っているとき</figcaption></figure>
+    <figure class="shot"><img src="img/charge.jpg" width="1400" height="516" alt="充電中の背景（デモ表示）" loading="lazy"><figcaption>充電しているとき</figcaption></figure>
+  </div>
+  <p class="note" style="margin-top:14px">背景はAIで作った絵で、実際の場所の写真ではありません。写真はアプリのデモ表示です。</p>
+</section>
+
+<section id="need">
+  <h2>用意するもの</h2>
+  <div class="box">
+    <ul>
+      <li><b>Ariya Monitor 0.6.0 以上</b>（<a href="https://github.com/kojipa/ariyamonitor-releases/releases/latest">最新版はこちら</a>）</li>
+      <li>位置情報（GPS）が使える端末</li>
+      <li>端末の空き容量 <b>約660MB</b>（素材は約300MB。入れるときに一時的に倍ほど使います）</li>
+      <li>素材を入れるときだけインターネット。大きいので <b>Wi-Fi がおすすめ</b>です</li>
+    </ul>
+  </div>
+</section>
+
+<section id="steps">
+  <h2>入れ方</h2>
+  <p style="margin:0 0 16px">Ariya Monitor を開いたところから順番に説明します。全部で9つの手順です。写真はスマホの画面です（赤い枠のところを押します）。アリアの画面（横長）では、メニューが左に縦に並びます。</p>
+  <ol class="steps">
+    <li><b>Ariya Monitor を 0.6.0 以上にする</b><span>まだ古い版なら、「設定」→「その他」→「アプリの更新」の「今すぐ確認」から、または<a href="https://github.com/kojipa/ariyamonitor-releases/releases/latest">最新版のページ</a>から入れ直します。「最新版を使用しています（0.6.0）」と出ていればそのまま進めます。</span><div class="imgs"><img class="phone" src="img/s1-update.jpg" width="540" height="510" alt="設定のその他タブで、使っている版と「今すぐ確認」のボタンを赤い枠で示した画面" loading="lazy"></div></li>
+    <li><b>「設定」を押す</b><span>スマホでは画面のいちばん上の並びの右はし、アリアの画面（横長）では左の並びのいちばん下にあります。</span><div class="imgs"><img class="phone" src="img/s2-settings.jpg" width="540" height="360" alt="いちばん上のメニューの「設定」を赤い枠で示した画面" loading="lazy"></div></li>
+    <li><b>上の「接続」を押して、「位置情報（GPS）」をオンにする</b><span>設定の上に並んでいるタブのいちばん左が「接続」です。</span><div class="imgs"><img class="phone" src="img/s3-gps.jpg" width="540" height="585" alt="「接続」タブと「位置情報（GPS）」のスイッチを赤い枠で示した画面" loading="lazy"></div></li>
+    <li><b>位置情報の確認で「アプリの使用時のみ」を押す</b><span>Android の確認が出ます。「許可しない」を押すと背景が変わりません。</span><div class="imgs"><img class="phone" src="img/s4-permission.jpg" width="540" height="725" alt="位置情報の許可を聞くAndroidの画面で「アプリの使用時のみ」を赤い枠で示したところ" loading="lazy"></div></li>
+    <li><b>上の「拡張」を押して、「AriyaDiscovery」を押す</b><span>「AriyaDiscovery」の行を押すと、下に説明とボタンが開きます。</span><div class="imgs"><img class="phone" src="img/s5-extension.jpg" width="540" height="460" alt="「拡張」タブと「AriyaDiscovery」の行を赤い枠で示した画面" loading="lazy"></div></li>
+    <li><b>「インストール（約300MB）」を押す</b><span>大きいので、Wi-Fi につないでから押すのがおすすめです。</span><div class="imgs"><img class="phone" src="img/s6-install.jpg" width="540" height="535" alt="「インストール（約303MB）」のボタンを赤い枠で示した画面" loading="lazy"></div></li>
+    <li><b>確認の画面で「ダウンロード」を押して待つ</b><span>進み具合が出ます。終わるまでアプリを開いたままにしてください（Wi-Fi なら数分ほど）。</span><div class="imgs"><img class="phone" src="img/s7-download.jpg" width="540" height="760" alt="素材をダウンロードしますか、の確認で「ダウンロード」を赤い枠で示したところ" loading="lazy"><img class="phone" src="img/s7-progress.jpg" width="540" height="560" alt="ダウンロードの進み具合（26%）が出ている画面" loading="lazy"></div></li>
+    <li><b>「有効」をオンにする</b><span>インストールが終わると「有効」のスイッチが出ます。これで準備完了です。</span><div class="imgs"><img class="phone" src="img/s8-enable.jpg" width="540" height="685" alt="インストールが終わり、「有効」のスイッチを赤い枠で示した画面" loading="lazy"></div></li>
+    <li><b>「ホーム」に戻って走る</b><span>走り出して30秒〜1分ほどで、場所に合った背景に変わります。</span><div class="imgs"><img class="phone" src="img/s9-home.jpg" width="540" height="1130" alt="高速道路の背景が出たホーム画面（デモ表示）" loading="lazy"></div></li>
+  </ol>
+</section>
+
+<section id="demo">
+  <h2>車に乗らずにデモで試す</h2>
+  <div class="stack">
+    <p>車につながなくても、デモで背景の変わり方を見られます。</p>
+    <ol class="steps">
+      <li><b>デモモードをオンにする</b><span>「設定」→「その他」の「デモモードで表示する」をオンにします（アプリを開き直すとオフに戻ります）。</span></li>
+      <li><b>場面を選ぶ</b><span>停車・一般道走行・高速走行・急速充電から選べます。「一連」は順番に切り替わります。</span><img src="img/demo.jpg" width="610" height="350" alt="デモモードの場面を選ぶ画面" loading="lazy"></li>
+      <li><b>ホーム画面で少し待つ</b><span>背景が決まるまで30秒〜1分ほどかかります。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="location">
+  <h2>位置情報について</h2>
+  <div class="box">
+    <ul>
+      <li>位置情報は<b>背景を選ぶためだけ</b>に使い、<b>端末の外へは送りません</b>。</li>
+      <li>位置を取るのは、アプリを使っている間だけです。</li>
+      <li>インターネットにつなぐのは、素材をインストールするときだけです（GitHub から素材を受け取るだけで、こちらからは何も送りません）。</li>
+      <li>「位置情報（GPS）」をオフにすると、Discovery もオフになります。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="trouble">
+  <h2>背景が出ないときは</h2>
+  <div class="box">
+    <ol>
+      <li><b>1分ほど待つ</b>：走り始めは道路の種類が決まるまで、無地の色や仮の絵が出ます。</li>
+      <li><b>設定を確かめる</b>：「接続」の位置情報（GPS）と、「拡張」の AriyaDiscovery の「有効」が両方オンになっているか見てください。</li>
+      <li><b>場所によっては決まった1枚になります</b>：都会の一般道などで建物の高さがわからない場所では、住宅街の背景が出ます。故障ではありません。</li>
+      <li>それでも出ないときは、「設定」→「その他」の「デバッグログを記録する」をオンにして少し走り、「不具合・要望を報告する」から送ってください。</li>
+    </ol>
+  </div>
+  <p style="margin-top:14px;font-size:.92rem;color:var(--sub)">使わなくなったら、「設定」→「拡張」→「AriyaDiscovery」の「削除」で素材を消せます。</p>
+</section>
+
+<section id="credit">
+  <h2>背景について</h2>
+  <div class="box">
+    <p>背景と景色の選び方は <b>ARIYA DISCOVERY KIT</b> を使っています。道路や名所の情報は国土交通省「国土数値情報」などの公開データを加工したものです（詳しくはアプリの「AriyaDiscovery の画面を開く」→「原文を見る」）。背景を選ぶためだけに使い、道案内には使いません。</p>
+  </div>
+</section>
+
+<footer>Ariya Monitor は個人が作った非公式アプリで、日産とは関係ありません。運転中は画面を操作しないでください。</footer>
+</div>
+</body>
+</html>
