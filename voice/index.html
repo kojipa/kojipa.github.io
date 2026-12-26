@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AriyaVoice のご紹介｜Ariya Monitor</title>
+<meta name="description" content="Ariya Monitor の拡張「AriyaVoice」の紹介。起動・READY・充電・キリ番・ZESP3の残りなどを、声のパック(VOICEVOX Nemo/東北きりたん)で案内します。声の見本・入れ方・声が出ないとき。">
+<link rel="canonical" href="https://kojipa.github.io/voice/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ariya Monitor / ZE1 Monitor">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://kojipa.github.io/voice/">
+<meta property="og:title" content="AriyaVoice のご紹介｜Ariya Monitor">
+<meta property="og:description" content="アリアの状態を声で案内する、Ariya Monitor の拡張。">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* Layout: 白地にやわらかい色。丸ゴシックの見出し、角の丸いカード、スマホ1列の読み物。白背景をはっきり望まれたので明るい1テーマで固定 */
+:root{
+  --bg:#ffffff; --soft:#f3f8f8; --card:#ffffff; --text:#2b3440; --sub:#6a7482; --line:#e4ecee;
+  --accent:#2a9d9a; --accent-ink:#1d7c79; --accent-weak:#e6f5f4; --peach:#fbeee6; --peach-ink:#b5683f;
+  --ariya:#7b68c8; --ok:#4caf7a; --warn-bg:#fff8e8; --warn-line:#f2dfa8;
+  --round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+  --sans:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.85;font-size:16px}
+a{color:var(--accent-ink)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 8px}
+.back{display:inline-block;margin-top:18px;font-size:.88rem;text-decoration:none;color:var(--sub)}
+header{padding:20px 0 4px;display:flex;flex-direction:column;gap:8px}
+header h1{font-family:var(--round);font-weight:800;font-size:1.75rem;margin:0;line-height:1.4;text-wrap:balance}
+header h1 small{display:block;font-size:.95rem;font-weight:700;color:var(--accent)}
+header p{margin:0;color:var(--sub)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.toc a{background:var(--soft);border-radius:999px;padding:5px 14px;text-decoration:none;color:var(--text);font-size:.9rem}
+section{margin:48px 0}
+h2{font-family:var(--round);font-weight:800;font-size:1.3rem;margin:0 0 16px;display:flex;align-items:center;gap:10px;text-wrap:balance}
+h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--accent-weak);flex:none}
+p{margin:0}
+.stack{display:flex;flex-direction:column;gap:14px}
+.box{background:var(--soft);border-radius:18px;padding:16px 20px;min-width:0}
+.box ul,.box ol{margin:0;padding-left:1.3em}
+.box li+li{margin-top:6px}
+.answer{font-family:var(--round);font-size:1.1rem;font-weight:700;color:var(--accent-ink)}
+.note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:14px;padding:10px 16px;font-size:.92rem}
+
+/* 2つの見方(写真) */
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.way{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.photo{margin:0;aspect-ratio:4/3;max-width:100%;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:.85rem;text-align:center;padding:12px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo:has(img){padding:0;aspect-ratio:3/2;background:#000}
+.photo img.tall{object-fit:contain}
+.way .in{padding:14px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.way .lab{font-family:var(--round);font-weight:800;font-size:1.08rem}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.85rem}
+.flow .n{border-radius:999px;padding:2px 11px;background:var(--accent-weak);color:var(--accent-ink);font-weight:700;white-space:nowrap}
+.flow .n.car{background:#efecfa;color:var(--ariya)}
+.flow .e{color:var(--sub);font-size:.75rem;white-space:nowrap}
+.way .need{font-size:.9rem;color:var(--sub)}
+
+/* アダプター */
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pick .tag{align-self:flex-start;font-size:.76rem;font-weight:700;border-radius:999px;padding:1px 10px;color:var(--accent-ink);background:var(--accent-weak)}
+.pick .tag.cheap{color:var(--peach-ink);background:var(--peach)}
+.pick .name{font-family:var(--round);font-size:1.08rem;font-weight:800}
+.pick p{font-size:.92rem;color:var(--sub)}
+.shop{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.shop a{font-size:.88rem;font-weight:700;text-decoration:none;border-radius:999px;padding:5px 14px;background:var(--accent-weak);color:var(--accent-ink)}
+.shop a.amz{background:var(--peach);color:var(--peach-ink)}
+.shopnote{font-size:.8rem;color:var(--sub)}
+
+/* Android */
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:20px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:500;white-space:nowrap;background:var(--soft)}
+tr:last-child td{border-bottom:none}
+td b{white-space:nowrap}
+
+/* 手順 */
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 18px 14px 62px;position:relative;min-width:0}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:15px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--round);font-weight:800;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.steps li b{display:block;font-family:var(--round)}
+.steps li span{color:var(--sub);font-size:.92rem}
+
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;border-radius:999px;padding:9px 18px;font-weight:700;font-size:.95rem}
+.btn.main{background:var(--accent);color:#fff}
+.btn.subb{background:var(--soft);color:var(--text)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{color:var(--sub);font-size:.82rem;padding:24px 0 48px;border-top:1px solid var(--line);margin-top:48px}
+</style>
+<style>
+.shots{display:grid;grid-template-columns:1fr;gap:12px}
+.shot{margin:0;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.shot img{width:100%;height:auto;display:block}
+.shot figcaption{background:var(--card);color:var(--sub);font-size:.85rem;padding:8px 14px}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.steps li img{display:block;max-width:100%;height:auto;border-radius:12px;margin-top:10px;border:1px solid var(--line)}
+.ph{margin-top:10px;border:2px dashed #c9d6d8;border-radius:12px;background:var(--soft);color:var(--sub);font-size:.85rem;padding:28px 12px;text-align:center}
+.imgs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.steps li img.phone{max-width:300px;width:100%;margin:0}
+.hero{margin:6px 0 0;border-radius:20px;overflow:hidden;background:#000}
+.hero img{width:100%;height:auto;display:block}
+</style>
+<style>
+.voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.voicecard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.voicecard .lab{font-family:var(--round);font-weight:800;font-size:1.15rem}
+.voicecard .lab small{font-weight:500;color:var(--sub);font-size:.82rem;margin-left:6px}
+.lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lines li{display:flex;align-items:center;gap:10px}
+.play{flex:none;width:38px;height:38px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.play.on{background:var(--peach-ink)}
+.play:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lines li span{font-size:.92rem}
+.scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.scene{background:var(--soft);border-radius:14px;padding:10px 14px}
+.scene b{font-family:var(--round);display:block;font-size:.95rem}
+.scene span{font-size:.85rem;color:var(--sub)}
+.shot.phone{max-width:320px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="https://kojipa.github.io/">← 案内ページのトップへ</a>
+<header>
+  <h1><small>Ariya Monitor の拡張</small>AriyaVoice のご紹介</h1>
+  <p>アリアの状態を、声で案内する拡張です。電源を入れたとき、READY になったとき、充電が始まったときや終わったとき、キリ番が近いときなどに、選んだ声が知らせてくれます。Ariya Monitor 0.6.2 から使えます。</p>
+  <nav class="toc" aria-label="このページの目次">
+    <a href="#listen">声を聞いてみる</a>
+    <a href="#scenes">しゃべる場面</a>
+    <a href="#steps">入れ方</a>
+    <a href="#settings">設定でできること</a>
+    <a href="#trouble">声が出ないとき</a>
+  </nav>
+</header>
+
+<section id="listen">
+  <h2>声を聞いてみる</h2>
+  <p style="margin:0 0 14px">声のパックは2つあります。▶ を押すと見本が流れます（音が出ます）。</p>
+  <div class="voices">
+    <div class="voicecard"><div class="lab">Nemo<small>VOICEVOX Nemo</small></div><ul class="lines" data-voice="nemo"></ul></div>
+    <div class="voicecard"><div class="lab">東北きりたん<small>VOICEVOX:東北きりたん</small></div><ul class="lines" data-voice="kiritan"></ul></div>
+  </div>
+  <p class="note" style="margin-top:14px">数字の入るセリフ（残量・距離・温度など）は、そのときの値をつないで読み上げます。</p>
+</section>
+
+<section id="scenes">
+  <h2>しゃべる場面</h2>
+  <p style="margin:0 0 14px">場面ごとにオン・オフできます。おもなものはこちらです。</p>
+  <div class="scenes">
+    <div class="scene"><b>起動・READY</b><span>あいさつ、バッテリー残量、航続可能距離</span></div>
+    <div class="scene"><b>充電</b><span>開始・完了・何kWh入ったか、冷えている／熱いので遅くなるかも</span></div>
+    <div class="scene"><b>ZESP3</b><span>無料分の残り分数、超えたとき</span></div>
+    <div class="scene"><b>走行</b><span>キリ番、高速道路に入った、急加速、休憩のおすすめ</span></div>
+    <div class="scene"><b>天気・時間</b><span>外気温と路面の凍結、日の入り、夜遅いとき</span></div>
+    <div class="scene"><b>見張り</b><span>タイヤの空気圧、補機バッテリー、電池の温度、ウインカーの出しっぱなし</span></div>
+    <div class="scene"><b>つながり</b><span>車との接続が切れた／戻った、アダプターが遅い</span></div>
+    <div class="scene"><b>走行のまとめ</b><span>前回のランク、自己ベスト、お疲れ様でした</span></div>
+  </div>
+</section>
+
+<section id="steps">
+  <h2>入れ方</h2>
+  <ol class="steps">
+    <li><b>Ariya Monitor を 0.6.2 以上にする</b><span>「設定」→「その他」→「アプリの更新」から、または<a href="https://github.com/kojipa/ariyamonitor-releases/releases/latest">最新版のページ</a>から入れます。</span></li>
+    <li><b>「設定」→ 上の「拡張」を押す</b><span>「AriyaVoice」の行を押すと、説明とボタンが開きます。</span><div class="imgs"><img class="phone" src="../manual/img/set-ext.jpg" width="480" height="1040" alt="設定の拡張タブ。ZESP READER、AriyaDiscovery、AriyaVoice が並んでいる" loading="lazy"></div></li>
+    <li><b>声を選んで「パックを取得」を押す</b><span>Nemo か 東北きりたん を選びます。パックは1つ約11MBです。取るときだけインターネットを使います。</span></li>
+    <li><b>しゃべってほしい場面をオンにする</b><span>あとはいつもどおり使うだけです。</span></li>
+  </ol>
+</section>
+
+<section id="settings">
+  <h2>設定でできること</h2>
+  <div class="box">
+    <ul>
+      <li>声の大きさ（0〜150%）</li>
+      <li>しゃべっている間、音楽の音を小さくする</li>
+      <li>話す前の合図（チャイム）を鳴らすかどうか、どの音にするか</li>
+      <li>急加速を知らせる強さ（50〜120kW）</li>
+      <li>場面ごとのオン・オフ</li>
+    </ul>
+  </div>
+</section>
+
+<section id="trouble">
+  <h2>声が出ないときは</h2>
+  <div class="box">
+    <ol>
+      <li><b>パックが取れているか見る</b>：「設定」→「拡張」→「AriyaVoice」で、声のパックが入っているか（声の名前と「試す」が出ているか）確かめます。「試す」で鳴れば声は入っています。</li>
+      <li><b>端末の音量</b>：AI BOX やスマホのメディアの音量が下がっていないか確かめます。</li>
+      <li><b>場面のスイッチ</b>：しゃべってほしい場面がオンになっているか見てください。</li>
+      <li>それでも出ないときは、「設定」→「その他」の「不具合・要望を報告する」から送ってください。</li>
+    </ol>
+  </div>
+  <p style="margin-top:14px;font-size:.92rem;color:var(--sub)">通知（しきい値の知らせ）の読み上げは端末の読み上げ機能を使います。そちらが鳴らないときは<a href="../manual/#t-voice">マニュアルの「通知の声が出ない」</a>を見てください。</p>
+</section>
+
+<section id="credit">
+  <h2>声について</h2>
+  <div class="box">
+    <p>声は VOICEVOX で作りました。<b>VOICEVOX Nemo</b> ／ <b>VOICEVOX:東北きりたん</b></p>
+  </div>
+</section>
+
+<footer>Ariya Monitor は個人が作った非公式アプリで、日産とは関係ありません。運転中は画面を操作しないでください。</footer>
+</div>
+<script>
+const LINES=[["sample","AriyaVoiceです。本日も、安全運転でお願いします。"],["startup","システムを、起動しました。"],["ready","いつでも出発できます。"],["charge_start","充電を開始しました。"],["ex_kwh","充電が、完了しました。12点5キロワットアワー、充電しました。"],["ex_zesp","ゼスプの無料分は、あと37分です。"],["ex_outside","外気温が、マイナス2度になりました。路面の凍結に注意してください。"],["rest_reminder","そろそろ、休憩しませんか？"]];
+const audio=new Audio(); let cur=null;
+document.querySelectorAll(".lines").forEach(ul=>{
+  const v=ul.dataset.voice;
+  LINES.forEach(([id,t])=>{
+    const li=document.createElement("li");
+    li.innerHTML='<button class="play" aria-label="再生：'+t+'">▶</button><span>'+t+'</span>';
+    const b=li.querySelector("button");
+    b.onclick=()=>{
+      if(cur===b && !audio.paused){audio.pause();b.classList.remove("on");b.textContent="▶";return;}
+      if(cur){cur.classList.remove("on");cur.textContent="▶";}
+      cur=b; audio.src="audio/"+v+"/"+id+".mp3"; audio.play(); b.classList.add("on"); b.textContent="■";
+    };
+    ul.appendChild(li);
+  });
+});
+audio.onended=()=>{if(cur){cur.classList.remove("on");cur.textContent="▶";}};
+</script>
+</body>
+</html>
