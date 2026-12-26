@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ariya Monitor の使い方</title>
+<meta name="claude:search" content="日産アリア用アプリ Ariya Monitor の取扱説明書のページです。つなぎ方、ホーム・一覧・グラフ・バッテリー・充電履歴の各画面の見方、設定の項目、拡張機能、困ったときの直し方を、実際の画面写真つきで説明しています。白地に丸ゴシックの読み物で、目次から各章へ移れます。">
+<meta name="description" content="日産アリア用アプリ Ariya Monitor の使い方。つなぎ方、各画面の見方、設定、拡張、困ったときの直し方を画面写真つきでまとめました。">
+<link rel="canonical" href="https://kojipa.github.io/manual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ariya Monitor / ZE1 Monitor">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://kojipa.github.io/manual/">
+<meta property="og:title" content="Ariya Monitor の使い方|画面の見方・設定・困ったとき">
+<meta property="og:description" content="つなぎ方、各画面の見方、設定、拡張、困ったときの直し方を画面写真つきでまとめました。">
+<meta property="og:image" content="https://kojipa.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* 「はじめての方へ」と同じ白地・丸ゴシックの読み物。画面写真はアプリの濃い色がそのまま映える */
+:root{
+  --bg:#ffffff; --soft:#f3f8f8; --card:#ffffff; --text:#2b3440; --sub:#6a7482; --line:#e4ecee;
+  --accent:#2a9d9a; --accent-ink:#1d7c79; --accent-weak:#e6f5f4; --peach:#fbeee6; --peach-ink:#b5683f;
+  --ariya:#7b68c8; --warn-bg:#fff8e8; --warn-line:#f2dfa8; --app:#0b1622;
+  --round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+  --sans:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.85;font-size:16px;overflow-x:clip}
+a{color:var(--accent-ink)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:24px}
+.back{display:inline-block;margin-top:18px;font-size:.88rem;text-decoration:none;color:var(--sub)}
+header{padding:20px 0 4px;display:flex;flex-direction:column;gap:10px}
+header h1{font-family:var(--round);font-weight:800;font-size:clamp(1.7rem,4.5vw,2.3rem);margin:0;line-height:1.3}
+header h1 small{display:block;font-size:.95rem;font-weight:700;color:var(--accent)}
+header p{margin:0;color:var(--sub)}
+.hero{margin:6px 0 0;border-radius:22px;overflow:hidden;background:var(--app)}
+.hero img{display:block;width:100%;height:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;background:var(--soft);border-radius:999px;padding:6px 14px;text-decoration:none;color:var(--text);font-size:.9rem}
+@media(min-width:900px){.tocbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);padding:8px 0;border-bottom:1px solid var(--line)}}
+section{margin:52px 0}
+h2{font-family:var(--round);font-weight:800;font-size:1.4rem;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--accent-weak);flex:none}
+h3{font-family:var(--round);font-weight:800;font-size:1.12rem;margin:0 0 6px}
+p{margin:0}
+.lead{color:var(--sub);margin-bottom:16px}
+.note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:14px;padding:10px 16px;font-size:.93rem}
+.box{background:var(--soft);border-radius:18px;padding:16px 20px}
+.box ul,.box ol,.screen ul{margin:6px 0 0;padding-left:1.3em}
+li+li{margin-top:4px}
+
+/* 手順 */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps>li{counter-increment:s;background:var(--soft);border-radius:16px;padding:12px 16px 12px 58px;position:relative;margin:0}
+.steps>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--round);font-weight:800;display:grid;place-items:center}
+.steps b{font-family:var(--round)}
+.steps ul{margin:6px 0 0;padding-left:1.2em;list-style:disc}
+
+/* 画面ごとの説明:写真+文 */
+.screen{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:20px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+.screen:first-of-type{border-top:0}
+.shot{margin:0;border-radius:18px;overflow:hidden;background:var(--app);box-shadow:0 2px 10px rgba(20,40,60,.12)}
+.shot img{display:block;width:100%;height:auto}
+.screen .tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:1px 10px;background:var(--accent-weak);color:var(--accent-ink);margin-bottom:4px}
+.screen p+p,.screen p+ul,.screen ul+p{margin-top:8px}
+@media(max-width:600px){.screen{grid-template-columns:minmax(0,1fr)}.screen .shot{max-width:300px}}
+.wide{margin:0 0 12px;border-radius:18px;overflow:hidden;background:var(--app)}
+.wide img{display:block;width:100%;height:auto}
+.cap{font-size:.85rem;color:var(--sub);margin:-4px 0 14px}
+
+/* 表 */
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-family:var(--round);font-weight:800;background:var(--soft)}
+td:first-child{font-weight:700;white-space:nowrap}
+@media(max-width:600px){td:first-child{white-space:normal}}
+
+/* 困ったとき */
+.faq{display:grid;gap:10px}
+details{background:var(--soft);border-radius:16px;padding:0 18px}
+summary{cursor:pointer;font-family:var(--round);font-weight:700;padding:13px 0;list-style:none;display:flex;gap:10px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋";color:var(--accent-ink);font-weight:800;flex:none}
+details[open] summary::before{content:"－"}
+details>div{padding:0 0 14px}
+details ol,details ul{margin:6px 0 0;padding-left:1.3em}
+summary:focus-visible,.toc a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.links a{font-weight:700;text-decoration:none;border-radius:999px;padding:7px 16px;background:var(--accent-weak);color:var(--accent-ink)}
+footer{margin-top:56px;padding:18px 0 8px;border-top:1px solid var(--line);font-size:.85rem;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← アプリの案内ページへ</a>
+
+<header>
+  <h1><small>日産アリア用アプリ</small>Ariya Monitor の使い方</h1>
+  <p>つなぎ方、画面の見方、設定、困ったときの直し方をまとめました。画面写真は配布版 0.6.3 のデモ表示です。</p>
+  <figure class="hero"><img src="img/home-wide.jpg" width="1200" height="554" alt="横長の画面に出したホーム。中央にアリアの絵、SOC 73%、電力 -18.5 kW、下に電圧・残エネルギー・車速・バッテリー温度"></figure>
+</header>
+
+<nav class="tocbar" aria-label="目次">
+<ul class="toc">
+  <li><a href="#connect">つなぎ方</a></li>
+  <li><a href="#home">ホーム</a></li>
+  <li><a href="#list">一覧・グラフ</a></li>
+  <li><a href="#battery">バッテリー</a></li>
+  <li><a href="#charge">充電履歴</a></li>
+  <li><a href="#settings">設定</a></li>
+  <li><a href="#extensions">拡張</a></li>
+  <li><a href="#trouble">困ったとき</a></li>
+</ul>
+</nav>
+
+<section id="connect">
+  <h2>つなぎ方</h2>
+  <p class="lead">アダプターやスマホの選び方は <a href="../start/">はじめての方へ</a> にあります。ここでは、アプリを入れたあとの流れを説明します。</p>
+  <div class="screen">
+    <figure class="shot"><img src="img/select.jpg" width="480" height="1040" alt="アダプターを選択する画面。Wi-Fi アダプター、BLE アダプターを探す、Bluetooth、デモモードで表示 のボタン" loading="lazy"></figure>
+    <div>
+      <ol class="steps">
+        <li><b>アダプターを車のOBD2の口に差す</b><br>アリアの電源を入れて READY にします。</li>
+        <li><b>画面下の「機器を選択」を押す</b><br>アダプターの種類に合わせて選びます。
+          <ul>
+            <li>Bluetooth(クラシック):先に端末の Bluetooth 設定でペアリングしておくと、一覧に出ます。</li>
+            <li>BLE:「BLE アダプターを探す」で見つけます。両方に対応したアダプターは、どちらか片方でつないでください。</li>
+            <li>Wi-Fi:最初の1回だけアダプターの Wi-Fi を選びます。つないでいる間、端末の Wi-Fi はアダプター専用になります。</li>
+          </ul></li>
+        <li><b>右上の「接続開始」を押す</b><br>ホームの左下が「接続中」になり、数字が動き出せば成功です。</li>
+      </ol>
+      <p style="margin-top:14px">車がなくても、同じ画面の「車がなくても画面を試せます:デモモードで表示」で全部の画面を試せます。デモは、アプリを開き直すと自動でオフに戻ります。</p>
+      <p style="margin-top:8px">毎回すぐにつなぎたいときは、設定 → 接続 の「起動時に自動接続」をオンにします。</p>
+    </div>
+  </div>
+  <div class="note">このアプリは車の値を<b>読むだけ</b>で、車の設定を書き換えることはありません。運転中は画面を見つめないでください。</div>
+</section>
+
+<section id="home">
+  <h2>ホーム</h2>
+  <p class="lead">いちばんよく見る画面です。スマホを縦にすると上下に、AIボックスやタブレットなど横長の画面では左右に並びます。</p>
+  <div class="screen">
+    <figure class="shot"><img src="img/home.jpg" width="480" height="1040" alt="縦画面のホーム。時計、SOC、アリアの絵、接続状態、タイヤ空気圧、電力" loading="lazy"></figure>
+    <div>
+      <h3>見えるもの</h3>
+      <ul>
+        <li><b>左上</b>:時計と日付、外気温、走行距離(ODO)。走行中はトリップなども順番に出ます。</li>
+        <li><b>まん中の上</b>:電池の残り(SOC)。大きい数字が電池そのものの残り、小さい METER がメーターに出る値です。</li>
+        <li><b>アリアの絵</b>:まわりの輪の光り方で、電気の流れ(走る・回生・充電)を表します。ウインカーやブレーキも、設定しておけば絵に出ます。</li>
+        <li><b>ENERGY FLOW</b>:いま出入りしている電力(kW)と電流。マイナスは使っている、プラスは充電・回生です。</li>
+        <li><b>VEHICLE LINK / TIRES</b>:アダプターとの接続の状態と、タイヤの空気圧。空気圧は走り出してから出ます。</li>
+        <li><b>下の帯</b>:パック電圧、残エネルギー、車速、バッテリー温度。</li>
+        <li><b>右上</b>:● LIVE は読み取り中、○ OFFLINE はつないでいない、○ 前回値 は最後に読んだ値の表示です。</li>
+      </ul>
+    </div>
+  </div>
+  <figure class="wide"><img src="img/home-wide-charge.jpg" width="1200" height="535" alt="急速充電中のホーム。アリアの絵の横に充電器とケーブル、充電電力 45.0 kW と充電の経過時間" loading="lazy"></figure>
+  <p class="cap">充電中は絵の横に充電器が出て、充電の電力・経過時間・電力の推移が出ます(画面は開発中の版の見本です)。</p>
+  <div class="box">
+    <h3>ホームでできること</h3>
+    <ul>
+      <li>アリアの絵や輪の動き(演出)は、設定 → 表示 の「演出レベル」で4段階から選べます。夜や、動きが気になるときは STEALTH にします。</li>
+      <li>再生中の曲、キリ番、エコ運転チャレンジ、ログ表示などは、設定 → 表示 でオン・オフできます。</li>
+      <li>AriyaDiscovery を入れると、走っている場所に合わせて背景の絵が変わります(<a href="#extensions">拡張</a>)。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="list">
+  <h2>一覧・グラフ</h2>
+  <div class="screen">
+    <figure class="shot"><img src="img/list.jpg" width="480" height="1040" alt="一覧画面。充電器、SOH、エアコン、ウインカー、実SOC、メーターSOC、BMS残エネルギー、電力などのカード" loading="lazy"></figure>
+    <div>
+      <span class="tag">一覧</span>
+      <h3>読んでいる値を全部カードで</h3>
+      <p>実SOC・メーターSOC、BMS残エネルギー、電力、電流、パック電圧、バッテリーの最高・最低温度、冷却水温、車速、外気温、走行距離、タイヤ空気圧、SOH、エアコン、ウインカー、充電器の出力などが並びます。</p>
+      <p>カードの下の小さい字は「いつ読んだ値か」です。外気温や空気圧のように1分ごとに読む値や、走ると出る値もあります。「この車では読めません」と出る値は、年式やグレードで読めないものです。</p>
+      <p>電流・電力・SOH は(参考値)です。車のメーターとは少し違うことがあります。</p>
+    </div>
+  </div>
+  <div class="screen">
+    <figure class="shot"><img src="img/graph.jpg" width="480" height="1040" alt="グラフ画面。直近15分の推移、項目はバッテリー最高温度" loading="lazy"></figure>
+    <div>
+      <span class="tag">グラフ</span>
+      <h3>直近15分の推移</h3>
+      <p>上のボタンで項目を選ぶと、つないでからの15分間の変化を線で見られます。下に最小・最大が出ます。つながっていなかった時間は線を結びません。</p>
+    </div>
+  </div>
+</section>
+
+<section id="battery">
+  <h2>バッテリー</h2>
+  <p class="lead">駆動用バッテリーのセル96本の電圧と温度を測って、状態の目安を出します。測るのは<b>車を止めているとき</b>がおすすめです。右上の「連続」はずっと測り続け、「1回測る」は1回だけ測ります。</p>
+  <div class="screen">
+    <figure class="shot"><img src="img/batt.jpg" width="480" height="1040" alt="バッテリー画面の診断タブ。診断結果、補機バッテリー(推定)のメーター、100%換算容量" loading="lazy"></figure>
+    <div>
+      <span class="tag">診断</span>
+      <ul>
+        <li><b>診断結果</b>:セルのばらつきなどから出した状態の目安です。メーカーの診断ではありません。</li>
+        <li><b>補機バッテリー(推定)</b>:12Vバッテリーの電圧の目安。車が12Vバッテリーを充電している間は、弱り具合を判定しません。</li>
+        <li><b>100%換算容量</b>:満充電にしたらどれだけ入るかの見込み(kWh)。停車してこの画面を開くたびに記録され、推移が出ます。充電の仕方や温度で数%ぶれます。</li>
+      </ul>
+      <p>SOCが半分くらいのときは差が出にくいので、満充電に近いときに測るとより正確です。</p>
+    </div>
+  </div>
+  <div class="screen">
+    <figure class="shot"><img src="img/cell.jpg" width="480" height="1040" alt="セルタブ。96個のマス目と、ばらつき・最高・最低" loading="lazy"></figure>
+    <div>
+      <span class="tag">セル</span>
+      <p>96本のセルの電圧を、マス目(マップ)か棒グラフで見られます。マスや棒をタップすると、そのセルの電圧が出ます。色は平均との差(±5mV以内〜20mV以上)です。</p>
+      <p>マスは番号順の並びで、実際の電池パックの中の位置とは限りません。</p>
+    </div>
+  </div>
+  <div class="screen">
+    <figure class="shot"><img src="img/temp.jpg" width="480" height="1040" alt="温度タブ。温調(推定)、入水温、モジュール温度のマス" loading="lazy"></figure>
+    <div>
+      <span class="tag">温度</span>
+      <p><b>温調(推定)</b>:入水温と電池の温度の動きから、冷やしているか・温めているかを推しはかって出します。車の表示と違うことがあります。</p>
+      <p><b>モジュール温度</b>:電池のモジュールごとの温度です(B6は12モジュール)。平均より高い・低いを色で表します。</p>
+    </div>
+  </div>
+  <div class="screen">
+    <figure class="shot"><img src="img/bhist.jpg" width="480" height="1040" alt="履歴タブ。セルのばらつきの推移、弱いセルの候補、容量推定の推移、記録の一覧" loading="lazy"></figure>
+    <div>
+      <span class="tag">履歴</span>
+      <ul>
+        <li><b>セルのばらつきの推移</b>:停車してバッテリー画面を開くたびに1件ずつ残ります。低いほどそろっていて良い状態です。</li>
+        <li><b>弱いセルの候補</b>:測るたびにいちばん電圧が低かったセルを数えています。同じ番号が何度も最低になると、候補として出ます。ばらつきが小さいうちは気にしなくて大丈夫です。</li>
+        <li><b>容量推定の推移</b>:実SOCが20ポイント以上増えた充電のたびに、流れた電流から計算します。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="charge">
+  <h2>充電履歴</h2>
+  <div class="screen">
+    <figure class="shot"><img src="img/charge.jpg" width="480" height="1040" alt="充電履歴の一覧。急速・普通の札、日時、SOCの変化、充電量、最大と平均の電力、バッテリー温度" loading="lazy"></figure>
+    <div>
+      <p>充電1回ごとに、急速か普通か、始めと終わりの時刻、SOCがどれだけ増えたか、入った電力量(参考値)、最大・平均の電力、バッテリー温度の変化が残ります。</p>
+      <p><b>タップ</b>すると、その充電の電力・SOC・バッテリー温度のグラフが開きます。<b>長押し</b>で、その記録を消せます。</p>
+      <p>記録を途切れにくくするには、端末の設定 → アプリ → Ariya Monitor → 電池 で、電池の最適化をオフにしてください。</p>
+    </div>
+  </div>
+  <div class="screen">
+    <figure class="shot"><img src="img/charge-detail.jpg" width="480" height="1040" alt="充電1回分のグラフ。出力(kW)、実SOC(%)、バッテリー温度の3つの線" loading="lazy"></figure>
+    <div>
+      <h3>充電カーブ</h3>
+      <p>充電器の出力がどう下がっていったか、温度がどう上がったかがわかります。点は10秒ごとで、接続が切れていた間は線をつなぎません。</p>
+    </div>
+  </div>
+</section>
+
+<section id="settings">
+  <h2>設定</h2>
+  <p class="lead">設定は6つのタブに分かれています。選ぶとすぐ反映される項目がほとんどです。</p>
+
+  <div class="screen">
+    <figure class="shot"><img src="img/set-conn.jpg" width="480" height="1040" alt="設定の接続タブ" loading="lazy"></figure>
+    <div>
+      <span class="tag">接続</span>
+      <table>
+        <tr><td>アダプター</td><td>使うアダプターを変えます。</td></tr>
+        <tr><td>起動時に自動接続</td><td>アプリを開くとすぐにつなぎます。</td></tr>
+        <tr><td>位置情報(GPS)</td><td>AriyaDiscovery の背景選びにだけ使います。端末の外へは送りません。</td></tr>
+        <tr><td>このアプリの通信先</td><td>どこと通信するかの一覧です(更新確認、素材のダウンロード、ZESP)。</td></tr>
+        <tr><td>停車中に読み取りを止めるまで</td><td>止まったまま何分たったら読み取りを止めるか(10分・30分・60分・止めない)。「止めない」は12Vバッテリーが減ることがあります。</td></tr>
+        <tr><td>読み取り間隔</td><td>全部の値を1回り読む速さの目安です。ふつうは変えなくて大丈夫です。</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="screen">
+    <figure class="shot"><img src="img/set-disp.jpg" width="480" height="1040" alt="設定の表示タブ" loading="lazy"></figure>
+    <div>
+      <span class="tag">表示</span>
+      <table>
+        <tr><td>言語</td><td>日本語・English・繁體中文・Русский。</td></tr>
+        <tr><td>全画面表示</td><td>上のステータスバーと下のボタンを隠します。画面の端からスワイプすると一時的に出ます。</td></tr>
+        <tr><td>単位</td><td>km / mi、℃ / °F、kPa / psi / bar。</td></tr>
+        <tr><td>車の見た目・駆動</td><td>前期・後期・NISMO と、2WD・e-4ORCE。ホームの絵が変わります。2026年2月以降のマイナーチェンジ後は「後期」です。</td></tr>
+        <tr><td>ウインカーをホームに表示</td><td>消し忘れの確認用です。実際より最大1.5秒ほど遅れます。光り方はシーケンシャルか、ふつうの点滅。</td></tr>
+        <tr><td>再生中の曲をホームに表示</td><td>曲名とジャケットを右上に出します。最初に「通知へのアクセス」の許可が要ります(<a href="#t-restricted">許可できないとき</a>)。</td></tr>
+        <tr><td>エコ運転チャレンジ</td><td>回生のごほうびと、前回の走行のランクを出します。</td></tr>
+        <tr><td>自己ベスト・キリ番の音</td><td>自己ベスト更新やキリ番のときに短く鳴らします。</td></tr>
+        <tr><td>走行の記録のリセット</td><td>今回の走行、トリップA、トリップBをゼロに戻します。</td></tr>
+        <tr><td>キリ番カウンター</td><td>走行距離のキリのいい数字をお知らせします。自分で決めた数字も1つ入れられます。</td></tr>
+        <tr><td>文字の大きさ</td><td>小・標準・大・特大。</td></tr>
+        <tr><td>演出レベル</td><td>STEALTH(演出なし)・CRUISE(控えめ)・SPORT・OVERDRIVE(全部のせ)。</td></tr>
+        <tr><td>ログ表示</td><td>接続・走行・充電などのできごとを、ホームの背景・隅・下端に流します。</td></tr>
+        <tr><td>ホームの数字の書体</td><td>Chakra Petch(計器らしい角ばった書体)か、端末の標準。</td></tr>
+        <tr><td>画面を消さない</td><td>オフ・読み取り中だけ・常に。</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="screen">
+    <figure class="shot"><img src="img/set-rec.jpg" width="480" height="1040" alt="設定の記録タブ" loading="lazy"></figure>
+    <div>
+      <span class="tag">記録</span>
+      <table>
+        <tr><td>電費の記録</td><td>3km以上のトリップごとの電費と外気温。新しい順に300件まで残ります。外気温5度ごとの平均電費のグラフも出ます。</td></tr>
+        <tr><td>走行・充電の記録を残す</td><td>接続が切れたときに、CSVファイルを自動で保存します。形式は3種類、保存先は選べます。合計100MBを超えると古いものから消します。</td></tr>
+        <tr><td>バッテリーの測定履歴</td><td>バッテリー画面の記録を消せます。</td></tr>
+        <tr><td>充電履歴</td><td>充電の記録をすべて消せます。</td></tr>
+      </table>
+      <p style="margin-top:8px">記録はすべてこの端末の中だけに残ります。</p>
+    </div>
+  </div>
+
+  <div class="screen">
+    <figure class="shot"><img src="img/set-notify.jpg" width="480" height="1040" alt="設定の通知タブ。しきい値の通知" loading="lazy"></figure>
+    <div>
+      <span class="tag">通知</span>
+      <p>車から読んでいる間だけ、決めた値をこえたら通知で知らせます。▼ を押すと値と音(電子音・チャイム・声)を選べます。</p>
+      <table>
+        <tr><td>充電電力</td><td>急速充電中、一度この値以上になったあとで下がったら。</td></tr>
+        <tr><td>バッテリー温度(最高 / 最低)</td><td>この値以上 / 以下になったら。</td></tr>
+        <tr><td>SOC(充電中 / 走行中)</td><td>充電の止めどき / 残りが少なくなったとき。</td></tr>
+        <tr><td>タイヤ空気圧</td><td>どれか1本がこの値以下になったら(最大1分ほど遅れます)。</td></tr>
+        <tr><td>補機バッテリー(12V)</td><td>バッテリー画面で測った推定電圧がこの値以下になったら。</td></tr>
+      </table>
+      <p style="margin-top:8px">「声の設定」で、声の出し方(音声案内として / ふつうの音として)と、話す前のチャイムを選べます。声が出ないときは <a href="#t-voice">こちら</a>。</p>
+    </div>
+  </div>
+
+  <div class="screen">
+    <figure class="shot"><img src="img/set-other.jpg" width="480" height="1040" alt="設定のその他タブ" loading="lazy"></figure>
+    <div>
+      <span class="tag">その他</span>
+      <table>
+        <tr><td>アプリの更新</td><td>6時間ごとに新しい版があるか確かめます。「今すぐ確認」もできます。</td></tr>
+        <tr><td>みんなで作る Ariya Monitor</td><td>あなたの車で値の場所を調べて、次の版づくりに参加する仕組みです。車からは値を読むだけで、書き込みはしません。</td></tr>
+        <tr><td>車両バージョン確認</td><td>車のソフトウェアの版を読み取ります。コピーや画像での保存もできます。</td></tr>
+        <tr><td>困ったとき</td><td>「不具合・要望を報告する」で報告フォームが開きます。デバッグログもここです。</td></tr>
+        <tr><td>デモモードで表示</td><td>一連・停車・一般道走行・高速走行・急速充電から選べます。</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="extensions">
+  <h2>拡張</h2>
+  <p class="lead">設定 → 拡張 で、必要な人だけが入れて使う機能です。</p>
+  <div class="screen">
+    <figure class="shot"><img src="img/set-ext.jpg" width="480" height="1040" alt="設定の拡張タブ。ZESP READER、AriyaDiscovery、AriyaVoice" loading="lazy"></figure>
+    <div>
+      <h3>ZESP READER</h3>
+      <p>ZESP3 の急速・普通充電の無料分の残りを表示します。日産IDとパスワードを入れると、ZESP3 のサイトから読み取ります。ID とパスワードはこの端末の中だけに保存し、ZESP3 と日産ID 以外へは送りません。料金はあくまで目安です。</p>
+      <h3 style="margin-top:16px">AriyaDiscovery</h3>
+      <p>走っている場所に合わせて、ホームの背景の絵が変わります。素材のダウンロード(約200MB、Wi-Fi がおすすめ)と、GPS のオンが必要です。走行中の背景は日本国内だけです。くわしくは <a href="../discovery/">ARIYA DISCOVERY のはじめかた</a>。</p>
+      <h3 style="margin-top:16px">AriyaVoice</h3>
+      <p>選んだ声のパックで、起動・READY・充電開始・キリ番・接続が切れた などの場面ごとに、声で案内します。「パックを取得」で声を入れ、場面ごとにオン・オフできます。</p>
+    </div>
+  </div>
+</section>
+
+<section id="trouble">
+  <h2>困ったとき</h2>
+  <div class="faq">
+    <details id="t-nocar"><summary>0.6.3 にしたら、ホームにアリアの絵が出ない</summary><div>
+      <p>0.6.3 で、AriyaDiscovery を使っていないと絵が出ない不具合がありました。次の版で直します。それまでは、そのままでも数字などはふだんどおり使えます。</p>
+    </div></details>
+    <details><summary>アダプターにつながらない</summary><div>
+      <ol>
+        <li>車が READY になっているか、アダプターがしっかり差さっているか確かめます。</li>
+        <li>Bluetooth:端末の Bluetooth 設定でペアリング済みか確かめます。ほかのアプリやカーナビがアダプターをつかんでいると、つながりません。</li>
+        <li>BLE:両対応のアダプターは、クラシックの Bluetooth 側でほかの機器とつながっていないか確かめます。</li>
+        <li>Wi-Fi:アダプターによっては 13ch など、端末から見えにくいチャンネルを使います。端末の Wi-Fi 設定で、先にアダプターの Wi-Fi につないでから試します。</li>
+        <li>「アダプターの電源を入れ直してください」と出たら、アダプターを抜いて差し直します。</li>
+      </ol>
+    </div></details>
+    <details><summary>「車から応答がありません」「車が眠っています」と出る</summary><div>
+      <p>車の電源が切れていて、車が返事をしていない状態です。電源を入れる(READY か ON)と再開します。</p>
+    </div></details>
+    <details><summary>勝手に止まった(停止中 · ○○)</summary><div>
+      <p>12Vバッテリーを守るため、次のときは読み取りを止めます。</p>
+      <ul>
+        <li>停車したまま、設定の「停車中に読み取りを止めるまで」の時間がたったとき</li>
+        <li>充電が終わってから10分たったとき</li>
+        <li>12Vバッテリーの電圧が下がったとき(補機バッテリー保護)</li>
+        <li>車の応答がないとき</li>
+      </ul>
+      <p>「接続開始」を押すと、また読み始めます。</p>
+    </div></details>
+    <details><summary>「アダプターが遅くなっています」と出る</summary><div>
+      <p>アダプターの調子が落ちています。読み取りは続いていますが、アダプターを抜き差しすると元に戻ります。</p>
+    </div></details>
+    <details><summary>ウインカーやタイヤ空気圧が「読めません」</summary><div>
+      <p>アダプターによっては、一部の読み取りに対応していないことがあります。年式やグレードで読めない値もあります。別のアダプターで試すと読めることがあります。</p>
+    </div></details>
+    <details id="t-voice"><summary>通知の声が出ない</summary><div>
+      <ol>
+        <li>まず通知の音をチャイムにして鳴るか確かめます。鳴らなければ音量やつなぎ方の問題です。</li>
+        <li>チャイムは鳴るのに声が出ないときは、端末に日本語の読み上げ音声が入っていません。通知の設定の「声を入れる」を押します。</li>
+        <li>その画面が開かないときは、Play ストアで「Activity Launcher」を入れて開き、「Google 音声サービス」の「音声データのインストール」(または「言語を追加」)から日本語を入れます。</li>
+      </ol>
+    </div></details>
+    <details id="t-restricted"><summary>「通知へのアクセス」が許可できない(灰色で押せない)</summary><div>
+      <p>Play ストア以外から入れたアプリは、Android 13 以降で許可が止められています。次の手順で外せます。</p>
+      <ol>
+        <li>一度許可しようとして、止められた画面を閉じます。</li>
+        <li>端末の設定 → アプリ → Ariya Monitor を開きます。</li>
+        <li>右上の︙ →「制限付き設定を許可」を押します。</li>
+        <li>もう一度、通知へのアクセスを許可します。</li>
+      </ol>
+    </div></details>
+    <details><summary>不具合を報告したい</summary><div>
+      <ol>
+        <li>設定 → その他 の「デバッグログを記録する」をオンにします。</li>
+        <li>いったん「接続開始」からつなぎ直して、おかしな状態を起こします。</li>
+        <li>「デバッグログ」→「コピー」で、暗号化したログをコピーします(位置情報や個人情報は入っていません)。</li>
+        <li>「不具合・要望を報告する」で開くフォームに貼り付けて送ります。要望もここから送れます。</li>
+      </ol>
+    </div></details>
+  </div>
+</section>
+
+<section>
+  <h2>ほかの案内</h2>
+  <div class="links">
+    <a href="../start/">はじめての方へ(用意するもの)</a>
+    <a href="../discovery/">ARIYA DISCOVERY のはじめかた</a>
+    <a href="https://github.com/kojipa/ariyamonitor-releases/releases/latest">最新版のダウンロード</a>
+  </div>
+</section>
+
+<footer>
+  <p>非公式のアプリです。日産自動車とは関係ありません。車には値を読み取る命令だけを送ります。表示される値は目安で、正確さは保証できません。使用によって生じた損害について作者は責任を負いません。</p>
+  <p style="margin-top:6px">Nissan、ARIYA は日産自動車の商標です。</p>
+  <p style="margin-top:6px">Special Thanks:日産アリアオーナーズクラブジャパン 技術部の皆様</p>
+</footer>
+</div>
+</body>
+</html>
