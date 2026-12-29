@@ -122,10 +122,11 @@ h1,h2,.step h3,.hero .lead{font-family:"M PLUS Rounded 1c",system-ui,sans-serif}
 .hero .wrap{max-width:1120px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center}
 .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:0}
 .hero .lead{font-size:clamp(18px,2.4vw,22px);font-weight:700;line-height:1.45;margin:0 0 10px}
-.hero p{margin:0 0 14px;color:#c9c1ea}
+.hero p{margin:0 0 20px;color:#c9c1ea}
 .hero .facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
-.hero .facts li{border:1px solid #4a3f7a;border-radius:999px;padding:3px 12px;font-size:.9rem;color:#e7e1ff}
-.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero .facts{gap:4px 18px}.hero .facts li{font-size:.95rem;color:#e7e1ff}.hero .facts li::before{content:"✓";color:#3cc3cf;font-weight:800;margin-right:6px}
+.hero .cta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px}.hero .cta .btn{text-align:center;display:flex;align-items:center;justify-content:center;padding:12px 8px}
+@media(max-width:520px){.hero .cta{grid-template-columns:minmax(0,1fr)}}
 .hero .btn{padding:12px 20px;font-size:1rem;border-radius:10px;min-height:44px}
 .hero .btn.main{background:#3cc3cf;color:#0c1a1c}
 .hero .btn.sub{border:1px solid #6c5fa8;color:#f1edff}
@@ -165,7 +166,6 @@ h2 small{font-weight:400;color:var(--sub);font-size:.85rem;margin-left:8px}
    <h1>Ariya Monitor</h1>
    <p class="lead">メーターでは見えない<br>アリアの情報が見える<br>無料のAndroidアプリ</p>
    <p>電池の残り・温度・充電の電力などを、車に挿した小さなアダプターから読み取って表示します。2代目リーフ用の ZE1 Monitor もあります。</p>
-   <ul class="facts"><li>無料</li><li>Android・AIボックス</li><li>値を読むだけ</li></ul>
    <div class="cta"><a class="btn main" href="start/">はじめての方へ</a><a class="btn sub" href="#choose">ダウンロード</a><a class="btn sub" href="#users">使っている方へ</a></div>
   </div>
   <figure><img src="start/img/carscreen.jpg" width="1200" height="660" alt="アリアの画面に Ariya Monitor を出した様子。電池の残り80.51%、充電電力38.6kW、アリアの絵と充電器"><figcaption>アリアの画面に出した例(AIボックスを使っています)</figcaption></figure>
