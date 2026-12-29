@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ariya Monitor / ZE1 Monitor|日産アリア・リーフ OBD2バッテリーモニター</title>
+<meta name="claude:search" content="日産アリアと2代目リーフ用の非公式バッテリーモニターアプリ Ariya Monitor / ZE1 Monitor の案内ページの見本です。アリアの画面に出した写真を大きく置き、始めるまでの3つの手順、どれを入れればいいかの選び方、よくある質問、使っている人向けのページへの入口が並びます。">
 <meta name="description" content="日産アリア・2代目リーフ(ZE1)のバッテリー温度・SOC・電力などを、OBD2アダプターで読み取って表示する非公式アプリ(Android・M5Stack)の案内。どれを入れればいいかがわかります。">
 <link rel="canonical" href="https://kojipa.github.io/">
 <meta property="og:type" content="website">
@@ -19,6 +20,7 @@
 <meta name="twitter:title" content="Ariya Monitor / ZE1 Monitor|日産アリア・リーフ OBD2バッテリーモニター">
 <meta name="twitter:description" content="日産アリア・2代目リーフ(ZE1)のバッテリー温度・SOC・電力などを、OBD2アダプターで読み取って表示する非公式アプリ(Android・M5Stack)の案内。どれを入れればいいかがわかります。">
 <meta name="twitter:image" content="https://kojipa.github.io/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f6f7f9; --card:#fff; --text:#1c2430; --sub:#5b6676; --line:#e2e6ec;
@@ -109,44 +111,87 @@ tr:last-child td{border-bottom:none}
 .links .btn{display:inline-flex;align-items:center;gap:8px}
 .ico{width:20px;height:20px;flex:none;border-radius:3px}
 footer{color:var(--sub);font-size:.85rem;padding:24px 0 48px;border-top:1px solid var(--line);margin-top:40px}
+
+:root[data-theme=dark]{--bg:#11151b;--card:#1a2028;--text:#e6eaf0;--sub:#9aa5b4;--line:#2a323d;--accent:#3cc3cf;--accent-weak:#16343a;--ariya:#a28cff;--leaf:#4cc983;--mini:#f3a14b;--warn-bg:#2d2615;--warn-line:#5c4b1f}
+:root[data-theme=light]{--bg:#f6f7f9;--card:#fff;--text:#1c2430;--sub:#5b6676;--line:#e2e6ec;--accent:#0a7c86;--accent-weak:#e3f4f5;--ariya:#7a5af5;--leaf:#1f9d55;--mini:#e07a12;--warn-bg:#fff6e0;--warn-line:#f0d58a}
+*{min-width:0}
+body{overflow-x:clip}
+h1,h2,.step h3,.hero .lead{font-family:"M PLUS Rounded 1c",system-ui,sans-serif}
+/* いちばん上 */
+.hero{background:#14102a;color:#f1edff;padding:36px 0 30px}
+.hero .wrap{max-width:1120px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:0}
+.hero .lead{font-size:clamp(18px,2.4vw,22px);font-weight:700;line-height:1.45;margin:0 0 10px}
+.hero p{margin:0 0 14px;color:#c9c1ea}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.hero .facts li{border:1px solid #4a3f7a;border-radius:999px;padding:3px 12px;font-size:.9rem;color:#e7e1ff}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero .btn{padding:12px 20px;font-size:1rem;border-radius:10px;min-height:44px}
+.hero .btn.main{background:#3cc3cf;color:#0c1a1c}
+.hero .btn.sub{border:1px solid #6c5fa8;color:#f1edff}
+.hero figure{margin:0}
+.hero figure img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.hero figcaption{font-size:.85rem;color:#a99fd0;margin-top:8px}
+.news{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:18px 0 0;padding:10px 14px;border-radius:10px;background:#221a44;font-size:.95rem}
+.news b{color:#3cc3cf}
+.news a{color:#f1edff}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero figure{order:-1}}
+.note{margin:22px 0 0}
+/* 3つの手順 */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.step .no{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.step h3{margin:4px 0 0;font-size:1.12rem}
+.step p{margin:0;color:var(--sub);font-size:.95rem;flex:1}
+.step a{font-weight:700;font-size:.95rem}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.words{margin:14px 0 0;font-size:.9rem;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.words dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:6px 0}
+.words dt{font-weight:700;color:var(--text)}
+.words dd{margin:0}
+/* よくある質問 */
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 8px}
+.faq summary{cursor:pointer;padding:12px 16px;font-weight:700;min-height:44px}
+.faq summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:12px}
+.faq details>div{padding:0 16px 12px;color:var(--sub)}
+.faq details>div p{margin:0 0 6px}
+h2 small{font-weight:400;color:var(--sub);font-size:.85rem;margin-left:8px}
 </style>
 </head>
 <body>
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Ariya Monitor</h1>
+   <p class="lead">メーターでは見えない<br>アリアの情報が見える<br>無料のAndroidアプリ</p>
+   <p>電池の残り・温度・充電の電力などを、車に挿した小さなアダプターから読み取って表示します。2代目リーフ用の ZE1 Monitor もあります。</p>
+   <ul class="facts"><li>無料</li><li>Android・AIボックス</li><li>値を読むだけ</li></ul>
+   <div class="cta"><a class="btn main" href="start/">はじめての方へ</a><a class="btn sub" href="#choose">ダウンロード</a><a class="btn sub" href="#users">使っている方へ</a></div>
+  </div>
+  <figure><img src="start/img/carscreen.jpg" width="1200" height="660" alt="アリアの画面に Ariya Monitor を出した様子。電池の残り80.51%、充電電力38.6kW、アリアの絵と充電器"><figcaption>アリアの画面に出した例(AIボックスを使っています)</figcaption></figure>
+ </div>
+ <div class="wrap" style="display:block"><div class="news"><b>新しいバージョン</b><span>Ariya Monitor 0.6.7(2026-12-29):近くの観光スポットや充電スポットを知らせる「小窓」を追加。読み取りの安全性も見直しました。</span><a href="https://github.com/kojipa/ariyamonitor-releases/releases/latest">くわしく</a></div></div>
+</div>
 <div class="wrap">
+<div class="note">個人が作った<b>非公式</b>のアプリで、日産自動車とは関係ありません。車には値を読み取る命令だけを送ります。車や端末に思わぬ影響が出る可能性が全く無いとは言い切れないので、ご自身の判断でお使いください。</div>
 
-<header>
-  <h1>Ariya Monitor / ZE1 Monitor</h1>
-  <p class="sub-title">日産アリア・リーフのバッテリーモニター</p>
-  <p>日産アリア・2代目リーフ(ZE1)のバッテリーの状態などを、OBD2アダプター経由で読み取って表示するアプリです。</p>
-  <div class="note">⚠️ 個人が作った<b>非公式</b>のアプリです。日産自動車とは関係ありません。車には値を読み取る命令だけを送ります。<br>
-    できるだけ安全に作っていますが、車や端末に思わぬ影響が出る可能性が全く無いとは言い切れません。ご理解のうえ、ご自身の判断でお使いください。</div>
-</header>
-
-<nav id="portal" aria-label="ページの案内">
-  <a class="tile first" href="start/">
-    <div class="tile-img"><img src="start/img/carscreen.jpg" alt="" loading="lazy"></div>
-    <div class="tile-body"><span class="tile-step">まずはここ</span><h3>はじめての方へ</h3><p>用意するアダプターと端末、アリアの画面に出す方法</p></div>
-  </a>
-  <a class="tile" href="manual/">
-    <div class="tile-img"><img src="manual/img/home-wide.jpg" alt="" loading="lazy"></div>
-    <div class="tile-body"><h3>📖 Ariya Monitor マニュアル</h3><p>画面の見方・設定・困ったとき</p></div>
-  </a>
-  <a class="tile" href="https://ariya-survey.kjp-ad7.workers.dev/status">
-    <div class="tile-img ph"><span>🗺️</span></div>
-    <div class="tile-body"><h3>みんAri 探検マップ</h3><p>みんなで調べた結果と、いまのお願い</p></div>
-  </a>
-  <a class="tile" href="discovery/">
-    <div class="tile-img"><img src="discovery/img/highway.jpg" alt="" loading="lazy"></div>
-    <div class="tile-body"><h3>🏞️ ARIYA DISCOVERY</h3><p>走る場所に合わせて背景が変わる拡張</p></div>
-  </a>
-  <a class="tile" href="voice/">
-    <div class="tile-img ph voice"><span>🔊</span></div>
-    <div class="tile-body"><h3>AriyaVoice</h3><p>READYや充電、キリ番などを声で案内する拡張</p></div>
-  </a>
-</nav>
+<section id="steps">
+  <h2>始めるまで3ステップ</h2>
+  <div class="steps">
+    <div class="step"><span class="no">1</span><h3>OBD2アダプターを用意</h3><p>車の足もとの差し込み口に挿す、手のひらにのる機械です。数千円から買えます。</p><a href="start/#adapter">おすすめのアダプター</a></div>
+    <div class="step"><span class="no">2</span><h3>Android にアプリを入れる</h3><p>スマホ・タブレットか、アリアの画面に出せる「AIボックス」に入れます。iPhone では使えません。</p><a href="#choose">どれを入れる?</a></div>
+    <div class="step"><span class="no">3</span><h3>車に挿してつなぐ</h3><p>車の電源を入れてアダプターを挿し、アプリの設定でアダプターを選べば完成です。</p><a href="start/#steps">つなぎ方</a></div>
+  </div>
+  <div class="words"><b>ことばの意味</b>
+    <dl><dt>OBD2</dt><dd>車の状態を読み出すための、車についている差し込み口です。</dd>
+    <dt>ELM327互換</dt><dd>OBD2アダプターのよくある種類です。このアプリはこの種類を使います。</dd>
+    <dt>APK</dt><dd>Android アプリのファイルです。Play ストアではなく、ここからダウンロードして入れます。</dd>
+    <dt>AIボックス</dt><dd>アリアのUSBにつなぐ小さな Android 機器です。アリアの画面でアプリが使えるようになります。</dd></dl>
+  </div>
+</section>
 
 <section id="choose">
-  <h2>アプリをダウンロード:どれを入れればいい?</h2>
+  <h2>どれを入れればいい?<small>2つ選ぶとおすすめが出ます</small></h2>
   <div class="chooser">
     <div class="q">
       <div class="q-label">① 車は?</div>
@@ -187,6 +232,27 @@ footer{color:var(--sub);font-size:.85rem;padding:24px 0 48px;border-top:1px soli
   </div>
 </section>
 
+<section id="faq">
+  <h2>よくある質問</h2>
+  <div class="faq">
+    <details><summary>お金はかかりますか?</summary><div><p>アプリは無料です。必要なのは OBD2アダプター(数千円〜)と、Android の端末かAIボックスです。</p></div></details>
+    <details><summary>iPhone で使えますか?</summary><div><p>使えません。Android のアプリです。使っていない古い Android 端末でも、たいてい動きます。</p></div></details>
+    <details><summary>車が壊れたりしませんか?</summary><div><p>車には値を読み取る命令だけを送り、設定を書き換えることはしません。車の状態を確かめてから読むようにして、駐車中に余計な読み取りをしないようにしています。</p></div></details>
+    <details><summary>アリアの画面に出せますか?</summary><div><p>CarPlay の「AIボックス」を使うと出せます。アリアの画面で Android のアプリがそのまま使えるようになり、別に端末を用意する必要はありません。くわしくは<a href="start/">はじめての方へ</a>。</p></div></details>
+    <details><summary>どんなことがわかりますか?</summary><div><p>電池の残り(メーターより細かい値)、電池の温度、充電や走行の電力、セル96本の電圧、充電の履歴、タイヤの空気圧などです。くわしくは<a href="manual/">マニュアル</a>。</p></div></details>
+  </div>
+</section>
+
+<section id="users">
+  <h2>使っている人向け</h2>
+  <nav id="portal" aria-label="使っている人向けのページ">
+    <a class="tile" href="manual/"><div class="tile-img"><img src="manual/img/home-wide.jpg" alt="" loading="lazy"></div><div class="tile-body"><h3>Ariya Monitor マニュアル</h3><p>画面の見方・設定・困ったとき</p></div></a>
+    <a class="tile" href="discovery/"><div class="tile-img"><img src="discovery/img/highway.jpg" alt="" loading="lazy"></div><div class="tile-body"><h3>ARIYA DISCOVERY</h3><p>走る場所に合わせて背景が変わり、近くのスポットを知らせる拡張</p></div></a>
+    <a class="tile" href="voice/"><div class="tile-img ph voice"><span style="font-size:1.4rem;font-weight:800;color:var(--accent)">AriyaVoice</span></div><div class="tile-body"><h3>AriyaVoice</h3><p>READYや充電、キリ番などを声で案内する拡張</p></div></a>
+    <a class="tile" href="https://ariya-survey.kjp-ad7.workers.dev/status"><div class="tile-img ph"><span style="font-size:1.4rem;font-weight:800;color:var(--accent)">みんAri</span></div><div class="tile-body"><h3>みんAri 探検マップ</h3><p>みんなで調べた結果と、いまのお願い</p></div></a>
+  </nav>
+</section>
+
 <section id="common">
   <h2>みんな共通</h2>
   <div class="box">
@@ -225,7 +291,7 @@ const RAW = "https://raw.githubusercontent.com/kojipa/";
 const APPS = [
   {id:"ariya-new", car:"ariya", dev:"new", repo:"ariyamonitor-releases", name:"Ariya Monitor",
    tag:["ariya","アリア"], kind:"通常版", img:"main/images/home_driving.jpg",
-   desc:"いちばん機能が多い版。セル96本の電圧、充電履歴、トリップ、エコ運転チャレンジなど。", ver:"v0.4.9"},
+   desc:"いちばん機能が多い版。セル96本の電圧、充電履歴、トリップ、エコ運転チャレンジなど。", ver:"v0.6.7"},
   {id:"ariya-old", car:"ariya", dev:"old", repo:"ariyamonitor-lite-releases", name:"Ariya Monitor Lite",
    tag:["ariya","アリア"], kind:"Lite版", img:"main/images/home_wide.jpg",
    desc:"古いAndroidや古いFireタブレット向けの軽量版。約400KB。", ver:"v0.3.1"},
